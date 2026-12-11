@@ -1,0 +1,9 @@
+[project]
+name = "routelab-iphone"
+version = "1.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["pymobiledevice3==11.55.0"]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'win32' and platform_machine == 'AMD64'"]

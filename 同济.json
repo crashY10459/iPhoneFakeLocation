@@ -1,0 +1,151 @@
+{
+  "format": "routelab-library",
+  "version": 1,
+  "items": [
+    {
+      "kind": "route",
+      "route": {
+        "version": 1,
+        "name": "\u6821\u56ED\u8DD1\uFF08129\u8FD0\u52A8\u573A\uFF09",
+        "speedKmh": 22.6,
+        "loop": true,
+        "points": [
+          {
+            "lat": 31.281750937356573,
+            "lng": 121.49879515171052,
+            "name": "\u9014\u7ECF\u70B9 1",
+            "waitSeconds": 0
+          },
+          {
+            "lat": 31.281572139277962,
+            "lng": 121.49890780448915,
+            "name": "\u9014\u7ECF\u70B9 2",
+            "waitSeconds": 0
+          },
+          {
+            "lat": 31.281439186640753,
+            "lng": 121.49914920330049,
+            "name": "\u9014\u7ECF\u70B9 3",
+            "waitSeconds": 0
+          },
+          {
+            "lat": 31.281439186640753,
+            "lng": 121.49940133094789,
+            "name": "\u9014\u7ECF\u70B9 4",
+            "waitSeconds": 0
+          },
+          {
+            "lat": 31.281535462707122,
+            "lng": 121.49961054325105,
+            "name": "\u9014\u7ECF\u70B9 5",
+            "waitSeconds": 0
+          },
+          {
+            "lat": 31.282415696470505,
+            "lng": 121.50005578994752,
+            "name": "\u9014\u7ECF\u70B9 6",
+            "waitSeconds": 0
+          },
+          {
+            "lat": 31.282674722028915,
+            "lng": 121.49996191602872,
+            "name": "\u9014\u7ECF\u70B9 7",
+            "waitSeconds": 0
+          },
+          {
+            "lat": 31.282780165857798,
+            "lng": 121.4997956190698,
+            "name": "\u9014\u7ECF\u70B9 8",
+            "waitSeconds": 0
+          },
+          {
+            "lat": 31.282800796158348,
+            "lng": 121.49957299232483,
+            "name": "\u9014\u7ECF\u70B9 9",
+            "waitSeconds": 0
+          },
+          {
+            "lat": 31.282736612986234,
+            "lng": 121.49935305118561,
+            "name": "\u9014\u7ECF\u70B9 10",
+            "waitSeconds": 0
+          },
+          {
+            "lat": 31.281750937356573,
+            "lng": 121.49879515171052,
+            "name": "\u8FD4\u56DE\u8D77\u70B9",
+            "waitSeconds": 0
+          }
+        ]
+      }
+    },
+    {
+      "kind": "place",
+      "route": {
+        "version": 1,
+        "name": "\u7BEE\u7403\u573A",
+        "speedKmh": 6,
+        "loop": false,
+        "points": [
+          {
+            "lat": 31.283343989761086,
+            "lng": 121.49904942150204,
+            "name": "\u5730\u70B9",
+            "waitSeconds": 0
+          }
+        ]
+      }
+    },
+    {
+      "kind": "place",
+      "route": {
+        "version": 1,
+        "name": "\u5357\u697C",
+        "speedKmh": 6,
+        "loop": false,
+        "points": [
+          {
+            "lat": 31.284515387583898,
+            "lng": 121.49965345633086,
+            "name": "\u5730\u70B9",
+            "waitSeconds": 0
+          }
+        ]
+      }
+    },
+    {
+      "kind": "place",
+      "route": {
+        "version": 1,
+        "name": "\u5317\u697C",
+        "speedKmh": 6,
+        "loop": false,
+        "points": [
+          {
+            "lat": 31.285968639861647,
+            "lng": 121.50025960613073,
+            "name": "\u5730\u70B9",
+            "waitSeconds": 0
+          }
+        ]
+      }
+    },
+    {
+      "kind": "place",
+      "route": {
+        "version": 1,
+        "name": "\u4E1C\u533A",
+        "speedKmh": 6,
+        "loop": false,
+        "points": [
+          {
+            "lat": 31.28285122576291,
+            "lng": 121.50170957050841,
+            "name": "\u5730\u70B9",
+            "waitSeconds": 0
+          }
+        ]
+      }
+    }
+  ]
+}

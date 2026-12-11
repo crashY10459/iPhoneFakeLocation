@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>轨迹实验室</title>
+  <link rel="stylesheet" href="leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="leaflet.js" defer></script>
+  <script src="maps.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">⌖</span>
+      <h1>轨迹实验室</h1>
+    </div>
+    <button id="settings" class="button subtle">⚙ <span>地图设置</span></button>
+  </header>
+
+  <main class="layout">
+    <section class="panel phone-panel" aria-labelledby="phoneTitle">
+      <div class="panel-heading">
+        <h2 id="phoneTitle">iPhone 连接</h2>
+        <span id="phoneStatus" class="status" data-state="disconnected" role="status">未连接</span>
+      </div>
+      <div id="phoneModel" class="phone-model" hidden>
+        <strong id="modelName"></strong>
+        <code id="modelCode"></code>
+      </div>
+      <select id="phoneDevices" aria-label="选择 iPhone" hidden></select>
+      <div class="phone-controls">
+        <button id="phoneRestore" class="button small" hidden>恢复 iPhone 定位</button>
+        <button id="phoneResume" class="button small primary" hidden>继续发送</button>
+      </div>
+    </section>
+
+    <section class="panel library-panel" aria-labelledby="libraryTitle">
+      <div id="libraryView" class="panel-body">
+        <div class="panel-heading">
+          <h2 id="libraryTitle">地点与路线</h2>
+          <div class="library-actions">
+            <button id="libraryExport" class="button small" type="button" disabled>导出</button>
+            <div class="add-wrap">
+              <button id="addItem" class="add-button" aria-label="新建或导入" aria-expanded="false" aria-controls="addMenu">+</button>
+              <div id="addMenu" class="add-menu" hidden>
+                <button data-new="place">新建地点</button>
+                <button data-new="route">新建路线</button>
+                <div class="menu-divider"></div>
+                <button data-import="place">导入地点</button>
+                <button data-import="route">导入路线</button>
+                <button data-import="batch">批量导入</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p id="emptyLibrary" class="empty-library">点击右上角的 +，新建或导入地点、路线。</p>
+        <ul id="items" class="items" aria-label="已保存的地点与路线"></ul>
+      </div>
+
+      <div id="editor" class="panel-body" hidden>
+        <div class="panel-heading editor-heading">
+          <h2 id="editorTitle">新建路线</h2>
+          <button id="cancelEdit" class="button subtle small">取消</button>
+        </div>
+        <form id="editorForm" class="editor-form">
+          <label>名称<input id="editName" class="input" maxlength="80" required></label>
+          <div id="pointTools" class="point-tools">
+            <button id="addCoordinate" type="button" class="button small">添加坐标</button>
+            <button id="reverse" type="button" class="button small">反转</button>
+            <button id="closeRoute" type="button" class="button small">闭合</button>
+            <button id="undo" type="button" class="button small">撤销</button>
+          </div>
+          <div id="pointList" class="point-list"></div>
+          <div id="draftOptions" class="editor-options">
+            <label>速度（km/h）<input id="editSpeed" class="input" type="number" min="0.1" max="300" step="any" required></label>
+            <label class="check"><input id="editLoop" type="checkbox"> 循环播放</label>
+          </div>
+          <button id="saveEdit" class="button primary" type="submit">保存</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel map-panel" aria-labelledby="mapTitle">
+      <div class="map-toolbar">
+        <div class="map-heading">
+          <h2 id="mapTitle">实时地图</h2>
+          <span id="mapStatus" class="muted"></span>
+        </div>
+        <div class="map-actions">
+          <button type="button" id="drawMode" class="button small" aria-pressed="true" hidden>添加点</button>
+          <button type="button" id="panMode" class="button small" aria-pressed="false" hidden>浏览</button>
+        </div>
+      </div>
+      <div class="map-body">
+        <div id="map" aria-label="定位地图"></div>
+        <div id="positionCard" class="position-card" hidden>
+          <span id="positionLabel"></span>
+          <code id="positionChip" hidden></code>
+        </div>
+        <p id="mapHint" class="map-hint" hidden></p>
+      </div>
+      <div id="player" class="player" aria-label="路线播放器" hidden>
+        <div class="player-main">
+          <button id="play" class="button primary">▶ 播放</button>
+          <button id="pause" class="button primary" hidden>Ⅱ 暂停</button>
+          <button id="reset" class="button small">回到起点</button>
+          <span id="playStatus"></span>
+          <div class="player-options">
+            <label class="inline">速度<input id="speed" class="input" type="number" min="0.1" max="300" step="any" aria-label="速度（km/h）"><span>km/h</span></label>
+            <label class="check"><input id="loop" type="checkbox"> 循环</label>
+            <button id="export" class="button subtle small">导出</button>
+          </div>
+        </div>
+        <div class="timeline">
+          <span id="elapsed">00:00</span>
+          <input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="路线距离进度">
+          <span id="distance"></span>
+          <label class="check"><input type="checkbox" id="follow" checked> 跟随</label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" role="status" hidden></div>
+  <dialog id="coordinateDialog">
+    <form id="coordinateForm">
+      <div class="dialog-heading"><h2 id="coordinateTitle">输入坐标</h2><button type="button" class="button subtle small" data-close="coordinateDialog">关闭</button></div>
+      <label id="pointNameLabel">名称<input id="pointName" class="input" maxlength="80"></label>
+      <div class="two-columns">
+        <label>纬度<input id="pointLat" class="input" type="number" step="any" min="-85" max="85" required placeholder="31.230400"></label>
+        <label>经度<input id="pointLng" class="input" type="number" step="any" min="-180" max="180" required placeholder="121.473700"></label>
+      </div>
+      <label id="pointWaitLabel">停留时间（秒）<input id="pointWait" class="input" type="number" step="any" min="0" max="3600" value="0"></label>
+      <div class="dialog-actions"><button class="button primary" type="submit">应用坐标</button></div>
+    </form>
+  </dialog>
+  <dialog id="renameDialog">
+    <form id="renameForm">
+      <div class="dialog-heading"><h2>重命名</h2><button type="button" class="button subtle small" data-close="renameDialog">关闭</button></div>
+      <label>名称<input id="renameName" class="input" maxlength="80" required></label>
+      <div class="dialog-actions"><button id="renameSave" class="button primary" type="submit">保存</button></div>
+    </form>
+  </dialog>
+  <dialog id="deleteItemDialog" aria-labelledby="deleteItemTitle">
+    <form id="deleteItemForm">
+      <h2 id="deleteItemTitle">删除条目</h2>
+      <p class="delete-item-message">从本机列表删除「<strong id="deleteItemName"></strong>」？</p>
+      <div class="dialog-actions">
+        <button type="button" class="button" data-close="deleteItemDialog" autofocus>取消</button>
+        <button id="deleteItemConfirm" class="button danger" type="submit">删除</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="settingsDialog">
+    <form id="mapSettings">
+      <div class="dialog-heading"><h2>地图设置</h2><button type="button" class="button subtle small" data-close="settingsDialog">关闭</button></div>
+      <label>底图<select id="provider" class="input"><option value="osm">OpenStreetMap</option><option value="grid">离线坐标网格</option><option value="google">Google Maps</option><option value="baidu">百度地图</option></select></label>
+      <label id="googleKeyLabel" hidden>Google Maps API Key<input id="googleKey" class="input" type="password" autocomplete="off"></label>
+      <label id="baiduKeyLabel" hidden>百度地图 AK<input id="baiduKey" class="input" type="password" autocomplete="off"></label>
+      <label id="googleGcjLabel" class="check" hidden><input id="googleGcj" type="checkbox"> Google 底图使用 GCJ-02 坐标</label>
+      <div class="dialog-actions"><button class="button primary" type="submit">应用设置</button></div>
+    </form>
+  </dialog>
+  <dialog id="exportDialog">
+    <div class="dialog-heading"><h2>导出地点与路线</h2><button type="button" class="button subtle small" data-close="exportDialog">关闭</button></div>
+    <fieldset class="export-options">
+      <legend class="export-legend">选择条目</legend>
+      <label class="export-option"><input type="checkbox" id="exportAll">全选</label>
+      <div id="exportItems" class="export-items"></div>
+    </fieldset>
+    <p id="exportHint" class="muted" aria-live="polite"></p>
+    <div class="dialog-actions">
+      <button type="button" data-export="gpx" class="button">导出 GPX</button>
+      <button type="button" data-export="json" class="button primary">导出 JSON</button>
+    </div>
+  </dialog>
+</body>
+</html>
